@@ -21,6 +21,15 @@ BLOCKED = [
     "/package.json",
     "//double-slash",
     "/Admin/",  # matching is case-insensitive
+    # Top probes that reached S3 in the Nov 2026 CloudFront popular-objects report
+    "/login",
+    "/contact",
+    "/api/session/properties",
+    "/cms/",
+    "/news/",
+    "/press/",
+    "/site/",
+    "/uploads/",
 ]
 
 ALLOWED = [
@@ -33,6 +42,16 @@ ALLOWED = [
     "/favicon-32x32.png",
     "/apple-touch-icon.png",
     "/site.webmanifest",
+    # Everything else the site serves (html/ in the bucket, Dec 2026)
+    "/tesla.html",
+    "/robots.txt",
+    "/styles.css",
+    "/icon.svg",
+    "/favicon.ico",
+    "/favicon-16x16.png",
+    "/android-chrome-192x192.png",
+    "/android-chrome-512x512.png",
+    "/images/example.png",
 ]
 
 
