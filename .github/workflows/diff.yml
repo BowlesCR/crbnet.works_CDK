@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   aws_cdk:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
 
       - name: Checkout repo
@@ -16,12 +16,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+          cache: 'npm'
 
       - name: Install Poetry binary
         run: pipx install poetry
 
-      - name: Install CDK
-        run: npm install -g aws-cdk
+      - name: Install CDK CLI
+        run: npm ci
 
       - uses: actions/setup-python@v7
         with:
@@ -32,7 +33,7 @@ jobs:
         run: poetry sync --without dev
 
       - name: CDK diff
-        run: poetry run cdk diff
+        run: poetry run npx cdk diff
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
