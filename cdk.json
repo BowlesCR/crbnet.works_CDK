@@ -115,6 +115,14 @@
     "@aws-cdk/pipelines:reduceCrossAccountActionRoleTrustScope": true,
     "@aws-cdk/pipelines:reduceAssetRoleTrustScope": true,
     "@aws-cdk/pipelines:reduceStageRoleTrustScope": true,
-    "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": true
+    "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": true,
+    "@aws-cdk/aws-eks:defaultToAL2023": true,
+    "@aws-cdk/core:validateAgainstDefaultRules": true,
+    "@aws-cdk/aws-ecs:removeEmptyLoadBalancers": true,
+    "@aws-cdk/aws-cloudfront:defaultViewerProtocolPolicyRedirectToHttps": true,
+    "@aws-cdk/aws-apigateway:logGroupDestinationArnWithoutWildcard": true,
+    "@aws-cdk/aws-stepfunctions-tasks:evaluateExpressionDedicatedFunction": true,
+    "@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "weak"
   }
 }
