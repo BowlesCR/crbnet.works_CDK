@@ -2,7 +2,7 @@ function handler(event) {
     const request = event.request;
     const uri = request.uri.toLowerCase();
 
-    const prefix_blacklist = ["/.", "/_profiler/", "/phpinfo", "/config/", "/aws.yml", "/wp-", "//", "/admin", "/js/", "/misc/", "/plugins/", "/blog/", "/demo/", "/phpmyadmin/", "/pma/", "/test/", "/wordpress/", "/leaf", '/humans.txt', '/ads.txt', '/sitemap', '/sitemap.txt', '/.env'];
+    const prefix_blacklist = ["/.", "/_profiler/", "/phpinfo", "/config/", "/aws.yml", "/wp-", "//", "/admin", "/js/", "/misc/", "/plugins/", "/blog/", "/demo/", "/phpmyadmin/", "/pma/", "/test/", "/wordpress/", "/leaf", '/humans.txt', '/ads.txt', '/sitemap'];
     const suffix_blacklist = [".php", ".env", ".json", ".yml", ".js", ".ini"];
 
     const blocked = {
