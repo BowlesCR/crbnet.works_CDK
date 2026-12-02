@@ -6,10 +6,16 @@ on:
 name: CDK Deploy
 permissions:
   contents: read
+  id-token: write  # for AWS OIDC login
+
+concurrency:
+  group: cdk-deploy
+  cancel-in-progress: false
 
 jobs:
   aws_cdk:
     runs-on: ubuntu-26.04-arm
+    environment: production
     steps:
 
       - name: Checkout repo
@@ -34,9 +40,11 @@ jobs:
       - name: Install Python deps
         run: poetry sync --without dev
 
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::491980376260:role/github-actions-crbnet-works-cdk
+          aws-region: us-east-2
+
       - name: CDK deploy
-        run: poetry run npx cdk deploy --require-approval never --all
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: 'us-east-2'
+        run: poetry run npx cdk deploy --require-approval never CertStack CRBNetworksStack
